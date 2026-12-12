@@ -7,6 +7,14 @@ class User(db.Model):
     email = db.Column(db.String(255), nullable=False, unique=True)
     password_hash = db.Column(db.String(255), nullable=False)
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, server_default=db.text("NOW()"))
+    def to_dict(self):
+        return {
+            "id": str(self.id),
+            "name": self.name,
+            "username": self.username,
+            "email": self.email,
+            "created_at": self.created_at.isoformat()
+        }
 
 class Category(db.Model):
     __tablename__ = "categories"
@@ -69,11 +77,3 @@ order_items = db.Table(
 
     db.CheckConstraint("unit_price > 0", name="order_item_valid_price"))
 
-def to_dict(self):
-        return {
-            "id": str(self.id),
-            "name": self.name,
-            "username": self.username,
-            "email": self.email,
-            "created_at": self.created_at.isoformat()
-        }
