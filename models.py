@@ -2,8 +2,10 @@ from app import db
 class User(db.Model):
     __tablename__ = "users"
     id = db.Column(db.UUID, primary_key=True, server_default=db.text("gen_random_uuid()"))
+    username = db.Column(db.String(80), nullable=False)
     name = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(255), nullable=False, unique=True)
+    password_hash = db.Column(db.String(255), nullable=False)
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, server_default=db.text("NOW()"))
 
 class Category(db.Model):
@@ -66,3 +68,12 @@ order_items = db.Table(
     db.CheckConstraint("quantity > 0",name="order_items_valid_quantity"),
 
     db.CheckConstraint("unit_price > 0", name="order_item_valid_price"))
+
+def to_dict(self):
+        return {
+            "id": str(self.id),
+            "name": self.name,
+            "username": self.username,
+            "email": self.email,
+            "created_at": self.created_at.isoformat()
+        }
