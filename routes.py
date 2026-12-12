@@ -1,5 +1,6 @@
 from flask import jsonify
-from app import app
+from app import app, db
+from sqlalchemy import text
 
 products = [
     {"id": 1, "name": "Laptop ASUS", "price": 8500000},
@@ -32,5 +33,16 @@ def get_product(product_id):
 if __name__ == "__main__":
     app.run(debug=True)
 
+# GET - Test koneksi database
+@app.route("/database", methods=["GET"])
+def database_connection():
+
+    result = db.session.execute(
+    text("SELECT current_database()"))
+
+    return jsonify({
+        "status" : "connected",
+        "database": result.scalar()
+    }), 200
 
 
