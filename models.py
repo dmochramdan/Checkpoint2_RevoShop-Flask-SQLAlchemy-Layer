@@ -7,13 +7,15 @@ class User(db.Model):
     email = db.Column(db.String(255), nullable=False, unique=True)
     password_hash = db.Column(db.String(255), nullable=False)
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, server_default=db.text("NOW()"))
+    role = db.Column(db.String(50), nullable=False, server_default="user")
     def to_dict(self):
         return {
             "id": str(self.id),
             "name": self.name,
             "username": self.username,
             "email": self.email,
-            "created_at": self.created_at.isoformat()
+            "created_at": self.created_at.isoformat(),
+            "role": self.role
         }
 
 class Category(db.Model):
@@ -54,7 +56,7 @@ class Order(db.Model):
     status = db.Column(db.String(20), nullable=False, server_default="Pending")
 
     created_at = db.Column(db.DateTime(timezone=True),nullable=False,server_default=db.text("NOW()") )
-    
+
     # Many to Many Relationship
     products = db.relationship("Product", secondary="order_items", backref="orders", viewonly=True)
   
