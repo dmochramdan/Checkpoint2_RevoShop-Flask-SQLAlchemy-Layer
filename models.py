@@ -54,10 +54,14 @@ class Order(db.Model):
     status = db.Column(db.String(20), nullable=False, server_default="Pending")
 
     created_at = db.Column(db.DateTime(timezone=True),nullable=False,server_default=db.text("NOW()") )
-
+    
+    # Many to Many Relationship
+    products = db.relationship("Product", secondary="order_items", backref="orders", viewonly=True)
   
     __table_args__ = (
         db.CheckConstraint("status IN ('Pending', 'Completed', 'Canceled')",name="order_valid_status"),)
+
+  
 
 
 order_items = db.Table(
@@ -76,4 +80,7 @@ order_items = db.Table(
     db.CheckConstraint("quantity > 0",name="order_items_valid_quantity"),
 
     db.CheckConstraint("unit_price > 0", name="order_item_valid_price"))
+
+
+
 
