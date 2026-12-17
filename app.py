@@ -12,4 +12,4 @@ db = SQLAlchemy(app)
 
 migrate = Migrate(app, db)
 from models import User, Category, Product, Order, order_items
-
+import routes
