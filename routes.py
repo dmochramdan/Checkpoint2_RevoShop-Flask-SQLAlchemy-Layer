@@ -61,8 +61,6 @@ def register_user():
     return jsonify(user.to_dict()), 201
 
 
-if __name__ == "__main__":
-    app.run(debug=True)
 
 
 
