@@ -42,6 +42,16 @@ class Product(db.Model):
   
     __table_args__ = (
         db.CheckConstraint("price > 0",name="products_valid_price"),)
+    
+    def to_dict(self):
+        return {
+            "id": str(self.id),
+            "category_id": str(self.category_id),
+            "sku": self.sku,
+            "name": self.name,
+            "price": float(self.price),
+            "stock": self.stock,
+        }
 
 class Order(db.Model):
 
