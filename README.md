@@ -1,4 +1,9 @@
 # RevoShop Database Design
+## Current Development Phase
+
+Checkpoint 3 — REST API Development and Quality Assurance
+
+This checkpoint extends the existing RevoShop database and Flask-SQLAlchemy implementation into a complete REST API with input validation, error handling, automated testing, and load testing.
 
 ## Overview
 
